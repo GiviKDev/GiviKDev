@@ -1,27 +1,21 @@
 # Givi Kesanashvili
 
-**Principal Platform Engineer & AI Architect** · Georgia
+**Principal Platform Engineer & AI Architect** · Tbilisi, Georgia · [LinkedIn](https://www.linkedin.com/in/givikesanashvili/) · [Engineering notes](https://givikdev.github.io/)
 
-I build AI platforms on Azure and AWS. I work across the application, infrastructure and delivery pipeline, from the first prototype to the tools teams use to operate it in production.
+I build AI applications and the platforms they run on. I work in C# and TypeScript, set up infrastructure with Terraform, and stay involved after deployment. My favorite debugging question is **what happened after the API returned success?**
 
-A question I like to ask during design reviews is **what would prove this works for the user?** Take a document upload. The API can return success while the indexing worker is still running. I want to know when the document becomes searchable, whether a second tenant can see it, and which trace explains a failure.
+Take a document upload. I want to trace it through ingestion and indexing, prove the right tenant can find it, and check that another tenant cannot. If the trace reveals an unnecessary call or a retry that hid a failure, that gives me a concrete change to make in the code.
 
 ## Open source
 
-### [Engineering Harness](https://github.com/GiviKDev/engineering-harness)
+| Project | A question you can test | Start here |
+| --- | --- | --- |
+| [Engineering Harness](https://github.com/GiviKDev/engineering-harness) | Does a failing test actually stop a merge? Compare a repository’s settings with its shared baseline and local rules. | [Run the policy check](https://github.com/GiviKDev/engineering-harness#try-a-change-that-should-fail) |
+| [GiviKDev.OAuth](https://github.com/GiviKDev/oauth) | How can an MCP client connect when the identity provider requires a preregistered client? The ASP.NET Core library handles discovery and leaves token issuance upstream. | [Read the integration test](https://github.com/GiviKDev/oauth/blob/main/tests/OAuth.Mcp.Tests/McpOAuthServiceCollectionExtensionsTests.cs) |
+| [Agent Usage](https://github.com/GiviKDev/agent-usage) | What happens to token counts when one coding session spans two issues and two pull requests? The offline TypeScript prototype keeps shared and unassigned calls visible. | [Run the VS Code demo](https://github.com/GiviKDev/agent-usage#try-it-in-vs-code) |
 
-A CI check can run on every pull request without blocking a single merge. I built an offline checker that compares repository settings with a shared baseline and each team's additional requirements. It reports missing controls while preserving stricter local rules.
+## Production engineering
 
-[Run the policy example](https://github.com/GiviKDev/engineering-harness/tree/main/harness) · [Read the rollout guide](https://github.com/GiviKDev/engineering-harness/blob/main/docs/repository-as-code.md)
-
-### [GiviKDev.OAuth](https://github.com/GiviKDev/oauth)
-
-An ASP.NET Core library for connecting MCP clients to enterprise identity providers. I kept token issuance with the identity provider and validation with the resource server. The library handles discovery and adapts the registration flow for providers that require a preconfigured client.
-
-[Explore the architecture](https://github.com/GiviKDev/oauth/blob/main/docs/005-architecture.md) · [Read the MCP integration test](https://github.com/GiviKDev/oauth/blob/main/tests/OAuth.Mcp.Tests/McpOAuthServiceCollectionExtensionsTests.cs)
-
-## What I work with
-
-I use Microsoft Foundry and Amazon Bedrock AgentCore for agent workflows, retrieval and tool integration. My day-to-day stack includes C#, .NET, TypeScript, Terraform, Kubernetes and OpenTelemetry. I also mentor engineers and help teams turn architecture decisions into checks they can run locally and in CI.
-
-[Engineering notes](https://givikdev.github.io/) · [LinkedIn](https://www.linkedin.com/in/givikesanashvili/)
+- **Azure AI Foundry.** I built a multi-tenant retrieval platform and automated tenant setup with Terraform. Onboarding went from two to three weeks to about 15 minutes.
+- **Amazon Bedrock AgentCore.** I built a highly available Langfuse deployment with ClickHouse, then led the move to managed observability. I also work on agent workflows, tool access and MCP integration.
+- **Developer tooling.** I worked with seven teams across roughly 30 repositories to standardize how they build, version and release software. I still write the checks and work through failures with the teams using them.
